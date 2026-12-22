@@ -13,7 +13,6 @@ async def _help(_, message: types.Message):
     await message.reply_text(
         texts.HELP_TEXT,
         reply_markup=buttons.help_markup(),
-        quote=True,
     )
 
 
@@ -56,13 +55,11 @@ async def start(_, message: types.Message):
             photo=config.START_IMG,
             caption=caption,
             reply_markup=key,
-            quote=not private,
         )
     except Exception:
         await message.reply_text(
             caption,
             reply_markup=key,
-            quote=not private,
         )
 
     if private:
